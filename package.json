@@ -1,0 +1,11 @@
+{
+  "name": "store-manager",
+  "version": "1.0.0",
+  "description": "برنامج تسيير المحلات التجارية - واجهة عصرية احترافية",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --dev"
+  },
+  "dependencies": {}
+}

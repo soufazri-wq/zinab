@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدير المحلات - Store Manager Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <!-- ======== صفحة تسجيل الدخول ======== -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-bg">
+      <div class="login-shape login-shape-1"></div>
+      <div class="login-shape login-shape-2"></div>
+      <div class="login-shape login-shape-3"></div>
+    </div>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-logo">
+          <div class="login-logo-icon"><i class="fas fa-store"></i></div>
+          <span class="login-logo-title">مدير المحلات</span>
+          <span class="login-logo-sub">Store Manager Pro</span>
+        </div>
+        <h2 class="login-heading">تسجيل الدخول</h2>
+        <p class="login-desc">أدخل بيانات الدخول للوصول إلى لوحة التحكم</p>
+        <form class="login-form" id="loginForm" autocomplete="off">
+          <div class="login-field">
+            <label><i class="fas fa-user"></i> اسم المستخدم</label>
+            <input type="text" id="loginUser" class="form-control" placeholder="أدخل اسم المستخدم" value="admin">
+          </div>
+          <div class="login-field">
+            <label><i class="fas fa-lock"></i> كلمة المرور</label>
+            <input type="password" id="loginPass" class="form-control" placeholder="أدخل كلمة المرور" value="admin123">
+            <button type="button" class="login-pass-toggle" id="passToggle"><i class="fas fa-eye"></i></button>
+          </div>
+          <div class="login-options">
+            <label class="login-remember">
+              <input type="checkbox" id="rememberMe" checked> تذكرني
+            </label>
+            <a href="#" class="login-forgot">نسيت كلمة المرور؟</a>
+          </div>
+          <button type="submit" class="btn btn-primary login-btn" id="loginBtn">
+            <i class="fas fa-sign-in-alt"></i> <span>دخول</span>
+          </button>
+        </form>
+        <div class="login-error" id="loginError">
+          <i class="fas fa-exclamation-circle"></i> <span>خطأ في اسم المستخدم أو كلمة المرور</span>
+        </div>
+        <div class="login-footer">
+          <span>بيانات التجربة: admin / admin123</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" style="display:none;">
+    <!-- شريط جانبي -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-store"></i>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title">مدير المحلات</span>
+            <span class="logo-subtitle">Store Manager Pro</span>
+          </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">القائمة الرئيسية</div>
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <i class="fas fa-chart-pie"></i>
+          <span>لوحة التحكم</span>
+          <span class="nav-badge">9+</span>
+        </a>
+        <a href="#" class="nav-item" data-page="products">
+          <i class="fas fa-boxes"></i>
+          <span>المنتجات</span>
+          <span class="nav-badge" id="productsCount">0</span>
+        </a>
+        <a href="#" class="nav-item" data-page="sales">
+          <i class="fas fa-shopping-cart"></i>
+          <span>المبيعات</span>
+        </a>
+        <a href="#" class="nav-item" data-page="suppliers">
+          <i class="fas fa-truck"></i>
+          <span>الموردون</span>
+        </a>
+        <a href="#" class="nav-item" data-page="inventory">
+          <i class="fas fa-warehouse"></i>
+          <span>المخزون</span>
+        </a>
+
+        <div class="nav-section-label">التقارير</div>
+        <a href="#" class="nav-item" data-page="reports">
+          <i class="fas fa-file-alt"></i>
+          <span>التقارير</span>
+        </a>
+        <a href="#" class="nav-item" data-page="analytics">
+          <i class="fas fa-chart-line"></i>
+          <span>التحليلات</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar">
+            <img src="https://ui-avatars.com/api/?name=المدير&background=6c5ce7&color=fff&size=60" alt="المدير">
+          </div>
+          <div class="user-info">
+            <span class="user-name">المدير العام</span>
+            <span class="user-role">مدير النظام</span>
+          </div>
+        </div>
+        <button class="settings-btn" id="settingsBtn">
+          <i class="fas fa-cog"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content" id="mainContent">
+      <!-- شريط العلوي -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-current" id="pageTitle">لوحة التحكم</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="globalSearch" placeholder="بحث سريع...">
+            <kbd>Ctrl+K</kbd>
+          </div>
+          <button class="topbar-btn" id="notifBtn">
+            <i class="fas fa-bell"></i>
+            <span class="notif-dot"></span>
+          </button>
+          <button class="topbar-btn" id="themeBtn">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button class="topbar-btn" id="logoutBtn" title="تسجيل الخروج">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- حاويات الصفحات -->
+      <div class="page-container">
+
+        <!-- ===== Dashboard ===== -->
+        <section class="page active" id="page-dashboard">
+          <div class="page-header">
+            <div>
+              <h1>لوحة التحكم</h1>
+              <p class="page-subtitle">نظرة عامة على أداء المحل</p>
+            </div>
+            <div class="page-actions">
+              <div class="date-filter">
+                <select id="dashboardPeriod">
+                  <option value="today">اليوم</option>
+                  <option value="week">هذا الأسبوع</option>
+                  <option value="month" selected>هذا الشهر</option>
+                  <option value="year">هذه السنة</option>
+                </select>
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+              <button class="btn btn-primary" id="refreshDashboard">
+                <i class="fas fa-sync-alt"></i> تحديث
+              </button>
+            </div>
+          </div>
+
+          <!-- بطاقات الإحصائيات -->
+          <div class="stats-grid">
+            <div class="stat-card stat-card--orders">
+              <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">إجمالي المبيعات</span>
+                <span class="stat-value" id="totalSalesAmount">0.00 د.ج</span>
+                <span class="stat-change positive">+12.5%</span>
+              </div>
+              <div class="stat-chart mini-chart" id="salesMiniChart"></div>
+            </div>
+            <div class="stat-card stat-card--purchases">
+              <div class="stat-icon"><i class="fas fa-shopping-basket"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">إجمالي المشتريات</span>
+                <span class="stat-value" id="totalPurchases">0.00 د.ج</span>
+                <span class="stat-change positive">+10.1%</span>
+              </div>
+            </div>
+            <div class="stat-card stat-card--profit">
+              <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">إجمالي الفائدة</span>
+                <span class="stat-value" id="totalProfit">0.00 د.ج</span>
+                <span class="stat-change positive">+18.3%</span>
+              </div>
+            </div>
+            <div class="stat-card stat-card--products">
+              <div class="stat-icon"><i class="fas fa-boxes"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">المنتجات</span>
+                <span class="stat-value" id="totalProducts">0</span>
+                <span class="stat-change">+3</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- الرسوم البيانية -->
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>تحليل المبيعات</h3>
+                <div class="card-actions">
+                  <button class="card-btn"><i class="fas fa-expand"></i></button>
+                  <button class="card-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+              </div>
+              <div class="card-body">
+                <canvas id="salesChart"></canvas>
+              </div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>توزيع المنتجات</h3>
+                <div class="card-actions">
+                  <button class="card-btn"><i class="fas fa-expand"></i></button>
+                  <button class="card-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+              </div>
+              <div class="card-body">
+                <canvas id="productsChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- آخر المبيعات -->
+          <div class="card">
+            <div class="card-header">
+              <h3>آخر المبيعات</h3>
+              <button class="btn btn-sm btn-outline">عرض الكل</button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table" id="recentSalesTable">
+                  <thead>
+                    <tr>
+                      <th>رقم الفاتورة</th>
+                      <th>المنتج</th>
+                      <th>الكمية</th>
+                      <th>المجموع</th>
+                      <th>التاريخ</th>
+                      <th>الحالة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentSalesBody">
+                    <tr><td colspan="6" class="empty-state">لا توجد مبيعات حديثة</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Products ===== -->
+        <section class="page" id="page-products">
+          <div class="page-header">
+            <div>
+              <h1>المنتجات</h1>
+              <p class="page-subtitle">إدارة وتتبع جميع المنتجات</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary" id="addProductBtn">
+                <i class="fas fa-plus"></i> إضافة منتج
+              </button>
+              <button class="btn btn-outline" id="exportProductsBtn">
+                <i class="fas fa-file-export"></i> تصدير
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="table-toolbar">
+                <div class="search-box">
+                  <i class="fas fa-search"></i>
+                  <input type="text" id="searchProduct" placeholder="بحث عن منتج...">
+                </div>
+                <div class="filter-group">
+                  <select id="filterCategory">
+                    <option value="all">جميع الفئات</option>
+                    <option value="الكترونيات">إلكترونيات</option>
+                    <option value="ملابس">ملابس</option>
+                    <option value="مواد غذائية">مواد غذائية</option>
+                    <option value="مستلزمات منزلية">مستلزمات منزلية</option>
+                    <option value="أخرى">أخرى</option>
+                  </select>
+                  <select id="filterStock">
+                    <option value="all">كل المخزون</option>
+                    <option value="instock">متوفر</option>
+                    <option value="lowstock">مخزون منخفض</option>
+                    <option value="outstock">نفذ من المخزون</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table" id="productsTable">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>الاسم</th>
+                      <th>الباركود</th>
+                      <th>الفئة</th>
+                      <th>سعر الشراء</th>
+                      <th>سعر البيع 1</th>
+                      <th>سعر البيع 2</th>
+                      <th>الكمية</th>
+                      <th>الحالة</th>
+                      <th>الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productsBody">
+                    <tr><td colspan="10" class="empty-state">لا توجد منتجات</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Sales ===== -->
+        <section class="page" id="page-sales">
+          <div class="page-header">
+            <div>
+              <h1>المبيعات</h1>
+              <p class="page-subtitle">تسجيل وإدارة عمليات البيع</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary" id="newSaleBtn">
+                <i class="fas fa-plus"></i> فاتورة جديدة
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="table-toolbar">
+                <div class="search-box">
+                  <i class="fas fa-search"></i>
+                  <input type="text" id="searchSale" placeholder="بحث عن فاتورة...">
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table" id="salesTable">
+                  <thead>
+                    <tr>
+                      <th>رقم الفاتورة</th>
+                      <th>المنتج</th>
+                      <th>الكمية</th>
+                      <th>السعر</th>
+                      <th>المجموع</th>
+                      <th>التاريخ</th>
+                      <th>الحالة</th>
+                      <th>الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="salesBody">
+                    <tr><td colspan="8" class="empty-state">لا توجد مبيعات</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Suppliers ===== -->
+        <section class="page" id="page-suppliers">
+          <div class="page-header">
+            <div>
+              <h1>الموردون</h1>
+              <p class="page-subtitle">إدارة الموردين والمشتريات</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary" id="addSupplierBtn">
+                <i class="fas fa-plus"></i> إضافة مورد
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="table-toolbar">
+                <div class="search-box">
+                  <i class="fas fa-search"></i>
+                  <input type="text" id="searchSupplier" placeholder="بحث عن مورد...">
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table" id="suppliersTable">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>الاسم</th>
+                      <th>الهاتف</th>
+                      <th>البريد الإلكتروني</th>
+                      <th>العنوان</th>
+                      <th>المنتجات</th>
+                      <th>الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="suppliersBody">
+                    <tr><td colspan="7" class="empty-state">لا يوجد موردون</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Inventory ===== -->
+        <section class="page" id="page-inventory">
+          <div class="page-header">
+            <div>
+              <h1>المخزون</h1>
+              <p class="page-subtitle">مراقبة المخزون وإدارة التوريد</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary" id="addStockBtn">
+                <i class="fas fa-plus"></i> إضافة مخزون
+              </button>
+            </div>
+          </div>
+
+          <div class="inventory-summary">
+            <div class="inv-stat">
+              <span class="inv-stat-label">إجمالي المنتجات</span>
+              <span class="inv-stat-value" id="invTotalProducts">0</span>
+            </div>
+            <div class="inv-stat">
+              <span class="inv-stat-label">القيمة الإجمالية</span>
+              <span class="inv-stat-value" id="invTotalValue">0.00 د.ج</span>
+            </div>
+            <div class="inv-stat">
+              <span class="inv-stat-label">منتجات منخفضة</span>
+              <span class="inv-stat-value warning" id="invLowStock">0</span>
+            </div>
+            <div class="inv-stat">
+              <span class="inv-stat-label">منتجات نافدة</span>
+              <span class="inv-stat-value danger" id="invOutStock">0</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table" id="inventoryTable">
+                  <thead>
+                    <tr>
+                      <th>المنتج</th>
+                      <th>الفئة</th>
+                      <th>الكمية الحالية</th>
+                      <th>الحد الأدنى</th>
+                      <th>حالة المخزون</th>
+                      <th>آخر توريد</th>
+                      <th>الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventoryBody">
+                    <tr><td colspan="7" class="empty-state">لا توجد مخزون</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Reports ===== -->
+        <section class="page" id="page-reports">
+          <div class="page-header">
+            <div>
+              <h1>التقارير</h1>
+              <p class="page-subtitle">تقارير وإحصائيات المحل</p>
+            </div>
+          </div>
+          <div class="reports-grid">
+            <div class="card report-card">
+              <i class="fas fa-file-invoice-dollar report-icon"></i>
+              <h3>تقرير المبيعات</h3>
+              <p>تقرير مفصل بجميع المبيعات والأرباح</p>
+              <button class="btn btn-outline btn-sm">عرض التقرير</button>
+            </div>
+            <div class="card report-card">
+              <i class="fas fa-boxes report-icon"></i>
+              <h3>تقرير المنتجات</h3>
+              <p>حالة المنتجات والمخزون</p>
+              <button class="btn btn-outline btn-sm">عرض التقرير</button>
+            </div>
+            <div class="card report-card">
+              <i class="fas fa-chart-bar report-icon"></i>
+              <h3>تقرير الأرباح</h3>
+              <p>تحليل الأرباح والخسائر</p>
+              <button class="btn btn-outline btn-sm">عرض التقرير</button>
+            </div>
+            <div class="card report-card">
+              <i class="fas fa-truck report-icon"></i>
+              <h3>تقرير الموردين</h3>
+              <p>تقرير الموردين والمشتريات</p>
+              <button class="btn btn-outline btn-sm">عرض التقرير</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Analytics ===== -->
+        <section class="page" id="page-analytics">
+          <div class="page-header">
+            <div>
+              <h1>التحليلات</h1>
+              <p class="page-subtitle">تحليلات متقدمة للأداء</p>
+            </div>
+          </div>
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-header"><h3>المبيعات الشهرية</h3></div>
+              <div class="card-body"><canvas id="monthlySalesChart"></canvas></div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-header"><h3>توزيع الفئات</h3></div>
+              <div class="card-body"><canvas id="categoryChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== Modal Add/Edit ===== -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="productModalTitle">إضافة منتج</h3>
+        <button class="modal-close" onclick="closeModal('productModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editProductId">
+        <div class="form-group">
+          <label>اسم المنتج</label>
+          <input type="text" id="productName" class="form-control" placeholder="أدخل اسم المنتج">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>الفئة</label>
+            <select id="productCategory" class="form-control">
+              <option value="إلكترونيات">إلكترونيات</option>
+              <option value="ملابس">ملابس</option>
+              <option value="مواد غذائية">مواد غذائية</option>
+              <option value="مستلزمات منزلية">مستلزمات منزلية</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>المورد</label>
+            <select id="productSupplier" class="form-control">
+              <option value="">اختر المورد</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>الرمز الشريطي (باركود)</label>
+          <input type="text" id="productBarcode" class="form-control" placeholder="أدخل الرمز الشريطي">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>سعر الشراء</label>
+            <input type="number" id="productBuyPrice" class="form-control" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label>سعر البيع الأول</label>
+            <input type="number" id="productSellPrice" class="form-control" placeholder="0.00">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>سعر البيع الثاني</label>
+            <input type="number" id="productSellPrice2" class="form-control" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label>الكمية</label>
+            <input type="number" id="productQuantity" class="form-control" placeholder="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>الحد الأدنى للمخزون</label>
+            <input type="number" id="productMinStock" class="form-control" placeholder="5" value="5">
+          </div>
+          <div class="form-group"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('productModal')">إلغاء</button>
+        <button class="btn btn-primary" id="saveProductBtn">حفظ المنتج</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Supplier -->
+  <div class="modal-overlay" id="supplierModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="supplierModalTitle">إضافة مورد</h3>
+        <button class="modal-close" onclick="closeModal('supplierModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editSupplierId">
+        <div class="form-group">
+          <label>اسم المورد</label>
+          <input type="text" id="supplierName" class="form-control" placeholder="أدخل اسم المورد">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="text" id="supplierPhone" class="form-control" placeholder="05XXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="supplierEmail" class="form-control" placeholder="email@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>العنوان</label>
+          <textarea id="supplierAddress" class="form-control" rows="2" placeholder="العنوان الكامل"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('supplierModal')">إلغاء</button>
+        <button class="btn btn-primary" id="saveSupplierBtn">حفظ المورد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Sale -->
+  <div class="modal-overlay" id="saleModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>فاتورة جديدة</h3>
+        <button class="modal-close" onclick="closeModal('saleModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>المنتج</label>
+            <select id="saleProduct" class="form-control">
+              <option value="">اختر المنتج</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الكمية</label>
+            <input type="number" id="saleQuantity" class="form-control" value="1" min="1">
+          </div>
+        </div>
+        <div class="sale-preview" id="salePreview">
+          <div class="sale-info-row">
+            <span>سعر الوحدة:</span>
+            <span id="saleUnitPrice">0.00 د.ج</span>
+          </div>
+          <div class="sale-info-row">
+            <span>المجموع:</span>
+            <span id="saleTotalPrice">0.00 د.ج</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('saleModal')">إلغاء</button>
+        <button class="btn btn-primary" id="saveSaleBtn">تأكيد البيع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Stock -->
+  <div class="modal-overlay" id="stockModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>إضافة مخزون</h3>
+        <button class="modal-close" onclick="closeModal('stockModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>المنتج</label>
+          <select id="stockProduct" class="form-control">
+            <option value="">اختر المنتج</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الكمية المضافة</label>
+          <input type="number" id="stockQuantity" class="form-control" value="1" min="1">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('stockModal')">إلغاء</button>
+        <button class="btn btn-primary" id="saveStockBtn">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
